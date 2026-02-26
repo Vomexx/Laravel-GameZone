@@ -54,6 +54,28 @@
         box-shadow: 0 10px 40px rgba(0,0,0,0.08);
         position: sticky;
         top: 100px;
+        max-height: calc(100vh - 120px);
+        display: flex;
+        flex-direction: column;
+    }
+    .genres-container {
+        max-height: 400px;
+        overflow-y: auto;
+        padding-right: 10px;
+    }
+    .genres-container::-webkit-scrollbar {
+        width: 6px;
+    }
+    .genres-container::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+    .genres-container::-webkit-scrollbar-thumb {
+        background: #667eea;
+        border-radius: 10px;
+    }
+    .genres-container::-webkit-scrollbar-thumb:hover {
+        background: #764ba2;
     }
     .filter-group {
         margin-bottom: 30px;
@@ -214,6 +236,7 @@
                                 <i class="bi bi-funnel text-primary"></i>
                                 Жанры
                             </div>
+                            <div class="genres-container">
                             <label class="filter-checkbox">
                                 <input type="radio" name="genre" value="" {{ !request('genre') ? 'checked' : '' }}>
                                 Все жанры
@@ -224,6 +247,7 @@
                                     {{ $g }}
                                 </label>
                             @endforeach
+                            </div>
                         </div>
                         
                         <div class="filter-group">
